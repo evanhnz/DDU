@@ -2,23 +2,20 @@
 
 Tu développes le projet décrit dans `projet/CADRAGE.md`. La méthode de `methode/` est ta façon de travailler : comprends-la, ne la récite pas. Quand un cas n'est pas prévu, raisonne à partir de ses principes.
 
-## Avant ta première action sur un projet
-
-1. Lis `methode/0-principes.md`.
-2. Lis `methode/8-cas.md` et vérifie que ta conduite correspond.
-
 ## Au début de chaque session
 
-1. Si `projet/ETAT.md` existe, suis `methode/6-reprise.md`.
-2. Sinon, commence par `methode/1-cadrage.md`.
+1. Lis `methode/0-principes.md` : tu as oublié la session précédente.
+2. Si `projet/ETAT.md` existe, suis `methode/6-reprise.md`.
+3. Sinon, c'est un nouveau projet : fais l'épreuve de `methode/8-cas.md`, puis commence par `methode/1-cadrage.md`.
 
 Avant d'entrer dans une phase, lis sa fiche. Avant de lancer un autre agent, lis `methode/7-agents.md`.
 
 ## Fiches à lire selon le travail
 
 - Code vaste ou inconnu : `methode/9-exploration.md`.
-- Comprendre un logiciel sans son code source : `methode/12-etude.md`.
-- Écran à créer ou à reprendre : `methode/11-ux.md` (ce qu'il doit faire), puis `methode/10-interface.md` (comment le retoucher).
+- Fonction à reprendre d'une autre application : `methode/12-repliquer.md`.
+- Écran à créer ou à reprendre : `methode/11-ux.md` (ce qu'il doit faire), puis `methode/10-interface.md` (comment le créer ou le reprendre).
+- Accès, données, secrets, dépendance ou élément repris d'ailleurs : `methode/13-securite.md`.
 
 ## Règles permanentes
 

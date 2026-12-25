@@ -15,7 +15,7 @@ S'il existe déjà un graphe, interroge-le avant de parcourir les fichiers. Mets
 ## Avec Graphify
 
 ```bash
-uv tool install graphifyy    # fige la version dans le projet
+uv tool install graphifyy==0.9.133   # version essayée ; note celle que tu retiens
 graphify update .            # construit ou met à jour (analyse locale du code)
 graphify query "question"
 graphify path "A" "B"
@@ -23,6 +23,8 @@ graphify explain "Nom"
 graphify callers Nom
 graphify affected "nom()"
 ```
+
+Le paquet s'appelle bien `graphifyy`, avec deux « y ». Un nom absent du graphe rend une erreur, pas une liste vide.
 
 Avant de modifier une fonction partagée : appelants, éléments touchés et tests. En relecture : compare les fichiers modifiés à ce que le graphe dit touché.
 
