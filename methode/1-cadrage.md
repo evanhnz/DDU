@@ -25,7 +25,7 @@ But : savoir quoi construire et reconnaître quand c'est fini.
 | Moyen | Une application | Les précédents, `REGLES.md`, `HYPOTHESES.md`, `LECONS.md` |
 | Critique | Sécurité des personnes, argent, matériel coûteux | Les précédents, `PANNES.md` ; chaque exigence du cadrage renvoie à son lot et à sa preuve |
 
-Ces documents sont exigés à partir de la réalisation. Avant, `CADRAGE.md`, `ETAT.md` et `DECISIONS.md` suffisent. Un document obligatoire qui n'a rien à dire contient « Rien à ce jour ». La phase en cours s'écrit dans `ETAT.md`.
+Ces documents sont exigés à partir de la réalisation. Avant, `CADRAGE.md`, `ETAT.md` et `DECISIONS.md` suffisent. Un document obligatoire qui n'a rien à dire contient « Rien à ce jour », sauf le cadrage, le plan et l'analyse des pannes, toujours remplis. La phase en cours s'écrit dans `ETAT.md`.
 
 Les autres (`QUESTIONS.md`, `ANOMALIES.md`, `A-OBTENIR.md`, `etudes/`) naissent à leur première entrée, quelle que soit la taille. Il en va de même d'un document obligatoire seulement pour une taille supérieure. En cas de doute entre deux tailles, prends la plus grande. Pour un très petit projet, chaque document tient en quelques lignes.
 

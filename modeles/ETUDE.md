@@ -8,9 +8,9 @@
 - Ce qu'on n'en reprend pas :
 - Résultat : en cours
 
-Voies : documentation, code public, lecture statique, exécution. Les deux dernières citent le « oui » de l'humain dans « Droit d'étudier ».
+Voies : documentation, description de l'humain, code public, lecture statique, exécution. Les deux dernières citent le « oui » de l'humain dans « Droit d'étudier ».
 
-Résultats : en cours, répliquée, répliquée sur lecture, répliquée en partie, abandonnée.
+Résultats : en cours, répliquée, répliquée sans exécution, répliquée en partie, abandonnée.
 
 ## Comportements
 
@@ -28,7 +28,9 @@ Types : normal, refusé, malformé, limite, interrompu. Un type qui n'existe pas
 
 Entrée : entre guillemets, pour que les blancs se voient ; une barre verticale s'écrit `\|`.
 
-D'où il vient : exécution, documentation ou règle lue. Jamais notre code.
+D'où il vient : exécution, documentation, description de l'humain ou règle lue. Jamais notre code.
+
+Résultats : écris-les à l'identique, casse comprise. Un résultat qui ressemble à du vide se met entre guillemets, comme `"-"`. Un cas qui montre un écart voulu ne vise que des comportements en écart voulu.
 
 ## Nos choix
 

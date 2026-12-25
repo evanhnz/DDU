@@ -40,7 +40,7 @@ Une étude par fonction : `projet/etudes/<fonction>.md` (modèle `modeles/ETUDE.
 ## 5. Écrire les cas avant le code
 
 - Au moins un cas normal, un refusé, un malformé, un à chaque limite et un interrompu si l'action dure. Un type qui n'existe pas s'écrit « sans objet », avec la raison.
-- Le résultat attendu vient de l'original ou de sa règle lue, jamais de notre code. Note laquelle des deux.
+- Le résultat attendu vient de l'original (exécution, documentation, description de l'humain ou règle lue), jamais de notre code. Note sa provenance.
 - Les cas vivent dans l'étude ; les essais du lot les lisent ou les reprennent un pour un. Ils échouent d'abord.
 
 ## 6. Réécrire
@@ -54,9 +54,9 @@ Une étude par fonction : `projet/etudes/<fonction>.md` (modèle `modeles/ETUDE.
 ## 7. Comparer
 
 - Passe les mêmes cas dans l'original et dans la copie. Si l'original ne peut pas être exécuté, compare à la règle lue et écris-le dans la colonne « D'où il vient ».
-- Un résultat tiré de la règle lue est recalculé par un autre agent, depuis l'original et sans voir la copie. Sinon une seule erreur de lecture passe partout au vert.
+- Un résultat tiré de la règle lue est recalculé par un autre agent, depuis l'original et sans voir la copie. Sinon une seule erreur de lecture passe partout au vert. Seul, refais ce calcul dans une autre session et écris « non recalculé par un autre » dans « Nos choix ».
 - Chaque comportement finit : conforme, écart voulu, écart à corriger ou non comparé.
-- Une étude dont au moins un cas vient de la règle lue finit au mieux « répliquée sur lecture » : personne ne l'a vue tourner.
+- Une étude dont au moins un cas ne vient pas de l'exécution finit au mieux « répliquée sans exécution » : personne n'a vu l'original donner ce résultat.
 - La fonction est « répliquée » quand il ne reste ni « supposé », ni « inconnu », ni écart à corriger, ni « non comparé ». Sinon : « répliquée en partie », avec la liste.
 
 ## Utiliser REA

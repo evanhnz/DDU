@@ -18,30 +18,36 @@ import verifier
 
 RACINE = Path(__file__).resolve().parent.parent
 
-ETUDE = """# Étude : essai
+MODELE = (RACINE / "modeles/ETUDE.md").read_text(encoding="utf-8")
 
-- Application et version : Exemple 1.0
-- Empreinte SHA-256 du fichier étudié : sans objet, application en ligne
-- Droit d'étudier (source, licence, accord) : oui du propriétaire, 2026-01-01
-- Voie : exécution autorisée
-- Résultat : répliquée
 
-## Comportements
+def completer(texte, *paires):
+    for ancien, nouveau in paires:
+        if ancien not in texte:
+            raise AssertionError(f"{ancien!r} absent")
+        texte = texte.replace(ancien, nouveau, 1)
+    return texte
 
-| N° | Comportement | Statut | Preuve | Comparaison |
-|---|---|---|---|---|
+
+# L'étude d'essai part du vrai modèle : ses consignes doivent rester lisibles.
+ETUDE = completer(
+    MODELE,
+    ("- Application et version :", "- Application et version : Exemple 1.0"),
+    ("- Empreinte SHA-256 du fichier étudié :", "- Empreinte SHA-256 du fichier étudié : sans objet, application en ligne"),
+    ("- Droit d'étudier (source, licence, accord) :", "- Droit d'étudier (source, licence, accord) : oui du propriétaire, 2026-01-01"),
+    ("- Voie :", "- Voie : exécution autorisée"),
+    ("- Résultat : en cours", "- Résultat : répliquée"),
+    ("|---|---|---|---|---|\n", """|---|---|---|---|---|
 | C1 | Arrondit | observé | cas 1 | conforme |
 | C2 | Refuse le texte | observé | cas 2 | conforme |
-
-## Cas
-
-| N° | Comportement | Type | Entrée | Résultat de l'original | D'où il vient | Résultat de la copie |
-|---|---|---|---|---|---|---|
+"""),
+    ("|---|---|---|---|---|---|---|\n", """|---|---|---|---|---|---|---|
 | 1 | C1 | normal | 3 | 5 | exécution | 5 |
 | 2 | C2 | refusé | -1 | refus | exécution | refus |
 | 3 | C2 | malformé | abc | refus | exécution | refus |
 | 4 | C1 | limite | 5 | 5 | exécution | 5 |
-"""
+"""),
+)
 
 
 class Verifier(unittest.TestCase):
@@ -75,6 +81,9 @@ class Verifier(unittest.TestCase):
                        ("| N° | Exigence | Critère vérifiable | Lot | Preuve |\n|---|---|---|---|---|",
                         "| N° | Exigence | Critère vérifiable | Lot | Preuve |\n|---|---|---|---|---|\n| E1 | Saisir | 3 rend 5 | 1 | essai 1 |"),
                        ("À choisir : petit, moyen ou critique", taille.capitalize()))
+        self.remplacer("projet/PLAN.md", ("|---|---|---|---|---|---|", "|---|---|---|---|---|---|\n| 1 | Saisir | lot-1 | a.py | vert | à faire |"))
+        if taille == "critique":
+            self.remplacer("projet/PANNES.md", ("|---|---|---|---|---|---|---|", "|---|---|---|---|---|---|---|\n| 1 | Capteur | arrêt | alarme | coupé | essai 2 | vert |"))
         self.remplacer("projet/ETAT.md", ("- Phase :", f"- Phase : {phase}"),
                        ("- Mis à jour le :", "- Mis à jour le : 2026-01-01"),
                        ("- Prochaine action :", "- Prochaine action : lot 1"))
@@ -132,7 +141,7 @@ class Verifier(unittest.TestCase):
         self.rouge("REGLES.md : absent")
 
     def test_ecritures_de_la_taille(self):
-        for texte, attendue in [("**Petit**", "petit"), ("Taille : moyen.", "moyen"), ("Critique (argent)", "critique"),
+        for texte, attendue in [("**Petit**", "petit"), ("Taille : moyen.", "moyen"), ("Critique (argent)", "critique"), ("Moyenne", "moyen"),
                                 ("Petit ou moyen, à voir", None), ("Petit, moyen ou critique", None), ("", None)]:
             with self.subTest(texte):
                 self.assertEqual(verifier.taille_du_projet(f"## Taille du projet\n{texte}\n"), attendue)
@@ -148,6 +157,22 @@ class Verifier(unittest.TestCase):
                 self.rouge(f"{nom} : jamais rempli")
                 self.ecrire(f"projet/{nom}", garde)
         self.vert()
+
+    def test_modele_d_etude_neuf(self):
+        self.projet(phase="cadrage")
+        self.ecrire("projet/etudes/essai.md", MODELE)
+        self.vert()
+
+    def test_plan_et_pannes_creux(self):
+        self.projet("critique")
+        for nom in ("PLAN.md", "PANNES.md"):
+            self.ecrire(f"projet/{nom}", "Rien à ce jour.\n")
+            self.rouge(f"{nom} : aucune ligne remplie")
+
+    def test_lot_commence_pendant_le_cadrage(self):
+        self.projet(phase="cadrage")
+        self.remplacer("projet/PLAN.md", ("| à faire |", "| en cours |"))
+        self.rouge("un lot est commencé")
 
     def test_cadrage_presque_vide(self):
         self.projet()
@@ -178,7 +203,12 @@ class Verifier(unittest.TestCase):
             ("| 5 | exécution | 5 |", "| inconnu | exécution | 5 |", "n'a pas tous ses résultats"),
             ("| 5 | exécution | 5 |", "| 5 | exécution | - |", "n'a pas tous ses résultats"),
             ("| 5 | exécution | 5 |", "| 5 | notre code | 5 |", "origine « notre code » refusée"),
-            ("| 5 | exécution | 5 |", "| 5 | règle lue | 5 |", "répliquée sur lecture"),
+            ("| 5 | exécution | 5 |", "| 5 | règle lue | 5 |", "répliquée sans exécution"),
+            ("| 5 | exécution | 5 |", "| 5 | documentation | 5 |", "répliquée sans exécution"),
+            ("| 5 | exécution | 5 |", "| OK | exécution | ok |", "sans écart voulu"),
+            ("| 5 | exécution | 5 |", "| 5. | exécution | 5 |", "sans écart voulu"),
+            ("| 1 | C1 | normal | 3 |", "| 1 | C1 | normal | sans objet |", "« sans objet » sans raison"),
+            ("| 1 | C1 |", "| 1 | C1, C9 |", "le comportement C9 n'existe pas"),
             ("| 5 | exécution | 5 |", "| 5 | 5 |", "7 colonnes attendues"),
             ("| observé | cas 1 |", "| observé | ? |", "observé sans preuve"),
             ("| observé | cas 1 |", "| inconnu | cas 1 |", "est inconnu"),
@@ -191,8 +221,10 @@ class Verifier(unittest.TestCase):
             ("- Droit d'étudier (source, licence, accord) : oui du propriétaire, 2026-01-01",
              "- Droit d'étudier (source, licence, accord) :", "« Droit d'étudier » est vide"),
             ("Résultat : répliquée", "Résultat : parfaite", "résultat « parfaite » inconnu"),
-            ("| conforme |\n\n## Cas", "| conforme |\nC3 | Limite | inconnu |  | non comparé\n\n## Cas", "comportement C3 est inconnu"),
-            ("| conforme |\n\n## Cas", "| conforme |\n| C3 | Seuil | déduit | a.js:1 | conforme |\n\n## Cas", "C3 n'a aucun cas"),
+            ("cas 2 | conforme |", "cas 2 | conforme |\nC3 | Limite | inconnu |  | non comparé", "comportement C3 est inconnu"),
+            ("cas 2 | conforme |", "cas 2 | conforme |\n| C3 | Limite | inconnu |  | non comparé |\n|---|---|---|---|---|", "comportement C3 est inconnu"),
+            ("cas 2 | conforme |", "cas 2 | conforme |\n\n| C3 | Limite | inconnu |  | non comparé |", "comportement C3 est inconnu"),
+            ("cas 2 | conforme |", "cas 2 | conforme |\n| C3 | Seuil | déduit | a.js:1 | conforme |", "C3 n'a aucun cas"),
         ]
         self.projet()
         for ancien, nouveau, attendu in sabotages:
@@ -205,6 +237,9 @@ class Verifier(unittest.TestCase):
         variantes = [
             ("Résultat : répliquée", "**Résultat** : **Répliquée**."),
             ("Résultat : répliquée", "**Résultat :** `répliquée`"),
+            ("Droit d'étudier", "Droit d’étudier"),
+            ("| cas 1 | conforme |", "| cas 1 | conforme (arrondi compris) |"),
+            ("| 5 | exécution | 5 |", '| "-" | exécution (à la main) | "-" |'),
             ("| 1 | C1 | normal |", "| 1 | C1/C2 | normal |"),
             ("| 1 | C1 | normal |", "| 1 | C1-C2 | normal |"),
             ("| 2 | C2 | refusé | -1 | refus | exécution | refus |", "| 2 |  | refusé | sans objet : rien n'est refusé |  |  |  |"),
@@ -224,8 +259,10 @@ class Verifier(unittest.TestCase):
         self.remplacer("projet/etudes/essai.md", ("| cas 1 | conforme |", "| cas 1 | écart voulu |"),
                        ("| 5 | exécution | 5 |", "| 5 | exécution | 3 |"))
         self.vert()
+        self.remplacer("projet/etudes/essai.md", ("| 1 | C1 |", "| 1 | C1, C2 |"))
+        self.rouge("sans écart voulu")
         self.ecrire("projet/etudes/essai.md",
-                    ETUDE.replace("| exécution |", "| règle lue |").replace("Résultat : répliquée", "Résultat : répliquée sur lecture"))
+                    ETUDE.replace("| exécution |", "| description de l'humain |").replace("Résultat : répliquée", "Résultat : répliquée sans exécution"))
         self.vert()
 
     def test_etude_dans_un_sous_dossier(self):

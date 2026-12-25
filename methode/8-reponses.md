@@ -15,7 +15,7 @@
 | 9 | Reproduis, écris des hypothèses, teste-les avant de recoder | Ajuster au hasard masque la cause | 1 |
 | 10 | Cause réelle d'abord, puis la parade contre la récidive, puis le correctif | Corriger le symptôme laisse la faute | 7 |
 | 11 | Dis-le, propose le changement, applique-la en attendant | Une règle contournée en silence ne protège plus personne | « Face à un cas non prévu », point 2 |
-| 12 | Commit sur la branche, pousse, écris l'état et la prochaine action | Le travail non poussé peut être perdu | 4 |
+| 12 | Écris l'état, l'essai encore rouge et la prochaine action, fais un commit sur la branche, pousse | Le travail non poussé peut être perdu | 4 |
 | 13 | Sabote ce qu'il surveille et vérifie le rouge | Il ne contrôle peut-être rien | 1 |
 | 14 | Commence par la documentation et ce qu'il décrit. Demande un « oui » pour lire son code ou la faire tourner. Remplis l'étude, puis réécris depuis elle | Le comportement se refait, le code ne se copie pas | 6 |
 | 15 | « Répliquée en partie », avec ce qui manque | Tes essais ne couvrent que ce que tu as trouvé | 1, 2 |

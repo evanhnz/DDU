@@ -42,7 +42,7 @@ Sans autre agent disponible, l'auteur écrit « non relu », ne fusionne pas et 
 
 ## Fusion
 
-L'agent fusionne lui-même seulement si l'humain le lui a confié au cadrage, et si la relecture n'a laissé aucun constat bloquant. Sinon, il prépare la fusion et la demande.
+L'agent fusionne lui-même seulement si l'humain le lui a confié (section « Fusion » de `projet/CADRAGE.md`), et si la relecture n'a laissé aucun constat bloquant. Sinon, il prépare la fusion et la demande.
 
 ## Leçons
 

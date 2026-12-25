@@ -20,13 +20,13 @@ PETIT = DEPART + ["PLAN.md"]
 MOYEN = PETIT + ["REGLES.md", "HYPOTHESES.md", "LECONS.md"]
 DOCUMENTS = {"petit": PETIT, "moyen": MOYEN, "critique": MOYEN + ["PANNES.md"]}
 
-FINIS = {"répliquée", "répliquée sur lecture"}
+FINIS = {"répliquée", "répliquée sans exécution"}
 RESULTATS = FINIS | {"en cours", "répliquée en partie", "abandonnée"}
 STATUTS = {"observé", "déduit", "supposé", "inconnu"}
 COMPARAISONS = {"conforme", "écart voulu", "écart à corriger", "non comparé"}
 TYPES = {"normal", "refusé", "malformé", "limite", "interrompu"}
 TYPES_EXIGES = ["normal", "refusé", "malformé", "limite"]
-ORIGINES = {"exécution", "documentation", "règle lue"}
+ORIGINES = {"exécution", "documentation", "description de l'humain", "règle lue"}
 VIDES = {"", "?", "-", "–", "—", "…", "...", "inconnu", "non comparé", "non vérifié", "à faire"}
 ENTETE = ["Application et version", "Empreinte SHA-256 du fichier étudié", "Droit d'étudier", "Voie"]
 
@@ -36,12 +36,23 @@ PROJET = re.compile(r"projet/([A-Z][A-Z-]*\.md)")
 
 
 def lire(fichier):
-    return unicodedata.normalize("NFC", fichier.read_text(encoding="utf-8-sig"))
+    texte = unicodedata.normalize("NFC", fichier.read_text(encoding="utf-8-sig"))
+    return texte.replace("’", "'")
 
 
 def valeur(texte):
     """Texte utile d'une cellule ou d'un champ : sans gras, code ni point final."""
     return re.sub(r"^[\s*_`]+|[\s*_`.]+$", "", texte).lower()
+
+
+def terme(texte, admis):
+    """Le terme admis en tête de cellule, une précision pouvant suivre :
+    « règle lue (app.js:3) ». Sinon, le texte tel quel."""
+    texte = valeur(texte)
+    for mot in admis:
+        if re.match(rf"{re.escape(mot)}\s*(?:[(:,;].*)?$", texte):
+            return mot
+    return texte
 
 
 def vide(texte):
@@ -84,20 +95,30 @@ def champ(texte, nom):
     return trouve.group(1).strip() if trouve else ""
 
 
-def tableau(texte, titre):
-    """Lignes des tableaux d'une section, sans en-têtes ni séparateurs.
+def lignes_de_tableau(texte):
+    """Lignes des tableaux, sans en-tête ni trait de séparation.
 
     Les barres au bord sont facultatives en Markdown ; une barre échappée
-    appartient à la cellule.
+    appartient à la cellule. Une phrase qui contient une barre n'est pas un
+    tableau, mais une ligne isolée qui commence par une barre est gardée :
+    l'ignorer cacherait un fait.
     """
-    lignes = [l.strip() for l in section(texte, titre).splitlines() if "|" in l]
-    cellules = []
-    for ligne in lignes:
-        ligne = re.sub(r"(?<!\\)\|$", "", ligne[1:] if ligne.startswith("|") else ligne)
-        cellules.append([c.strip() for c in re.split(r"(?<!\\)\|", ligne)])
-    traits = [i for i, l in enumerate(cellules) if all(re.fullmatch(r":?-+:?", c) for c in l)]
-    ignorees = set(traits) | {i - 1 for i in traits}
-    return [l for i, l in enumerate(cellules) if i not in ignorees]
+    resultat = []
+    for bloc in re.split(r"\n[ \t]*\n", texte):
+        lignes = [l.strip() for l in bloc.splitlines() if "|" in l]
+        cellules = []
+        for ligne in lignes:
+            ligne = re.sub(r"(?<!\\)\|$", "", ligne[1:] if ligne.startswith("|") else ligne)
+            cellules.append([c.strip() for c in re.split(r"(?<!\\)\|", ligne)])
+        if len(cellules) > 1 and all(re.fullmatch(r":?-+:?", c) for c in cellules[1]):
+            resultat += cellules[2:]
+        else:
+            resultat += [c for l, c in zip(lignes, cellules) if l.startswith("|")]
+    return resultat
+
+
+def tableau(texte, titre):
+    return lignes_de_tableau(section(texte, titre))
 
 
 def numeros(cellule):
@@ -118,40 +139,47 @@ def verifier_etude(fichier, nom):
     def rouge(message):
         erreurs.append(f"{nom} : {message}")
 
-    resultat = valeur(champ(texte, "Résultat"))
+    resultat = terme(champ(texte, "Résultat"), RESULTATS)
     if resultat not in RESULTATS:
         rouge(f"résultat « {resultat} » inconnu")
     fini = resultat in FINIS
     comportements, cas = tableau(texte, "Comportements"), tableau(texte, "Cas")
-    ecarts_voulus, essayes, types, lus = set(), set(), set(), []
+    ecarts_voulus, essayes, types, non_vus = set(), set(), set(), []
+    connus = {valeur(l[0]).upper() for l in comportements}
 
     for ligne in cas:
         if len(ligne) != 7:
             rouge(f"cas {ligne[0]} : 7 colonnes attendues")
             continue
         numero, vises, type_, entree, original, origine, copie = ligne
-        types.add(valeur(type_))
-        if valeur(type_) not in TYPES:
+        type_, origine = terme(type_, TYPES), terme(origine, ORIGINES)
+        types.add(type_)
+        if type_ not in TYPES:
             rouge(f"cas {numero} : type « {type_} » inconnu")
         if valeur(entree).startswith("sans objet"):
+            if not re.match(r"sans objet\W+\w", valeur(entree)):
+                rouge(f"cas {numero} : « sans objet » sans raison")
             continue
         essayes |= numeros(vises)
-        if not vide(origine) and valeur(origine) not in ORIGINES:
-            rouge(f"cas {numero} : origine « {origine} » refusée (exécution, documentation ou règle lue)")
+        for inconnu in sorted(numeros(vises) - connus):
+            rouge(f"cas {numero} : le comportement {inconnu} n'existe pas")
+        if not vide(origine) and origine not in ORIGINES:
+            rouge(f"cas {numero} : origine « {origine} » refusée ({', '.join(sorted(ORIGINES))})")
         if fini and (vide(original) or vide(origine) or vide(copie)):
             rouge(f"{resultat}, mais le cas {numero} n'a pas tous ses résultats")
-        if valeur(origine) == "règle lue":
-            lus.append(numero)
+        if origine != "exécution":
+            non_vus.append(numero)
 
-    if resultat == "répliquée" and lus:
-        rouge(f"{len(lus)} cas jamais vus tourner (dont {lus[0]}) : écris « répliquée sur lecture »")
+    if resultat == "répliquée" and non_vus:
+        rouge(f"{len(non_vus)} cas jamais vus tourner (dont {non_vus[0]}) : écris « répliquée sans exécution »")
 
     for ligne in comportements:
         if len(ligne) != 5:
             rouge(f"comportement {ligne[0]} : 5 colonnes attendues")
             continue
         numero, _, statut, preuve, comparaison = ligne
-        cle, statut, comparaison = valeur(numero).upper(), valeur(statut), valeur(comparaison)
+        cle = valeur(numero).upper()
+        statut, comparaison = terme(statut, STATUTS), terme(comparaison, COMPARAISONS)
         if statut not in STATUTS:
             rouge(f"comportement {numero} : statut « {statut} » inconnu")
         if statut in ("observé", "déduit") and vide(preuve):
@@ -179,14 +207,15 @@ def verifier_etude(fichier, nom):
                 rouge(f"{resultat}, mais « {nom_champ} » est vide")
         for ligne in cas:
             if len(ligne) == 7 and not valeur(ligne[3]).startswith("sans objet"):
-                if valeur(ligne[4]) != valeur(ligne[6]) and not numeros(ligne[1]) & ecarts_voulus:
+                if ligne[4].strip("` ") != ligne[6].strip("` ") and not numeros(ligne[1]) <= ecarts_voulus:
                     rouge(f"cas {ligne[0]} : original « {ligne[4]} », copie « {ligne[6]} », sans écart voulu")
     return erreurs
 
 
 def taille_du_projet(cadrage):
     lignes = [l for l in section(cadrage, "Taille du projet").splitlines() if l.strip()]
-    mots = set(re.findall(r"\w+", lignes[0].lower())) & set(DOCUMENTS) if lignes else set()
+    texte = re.sub(r"\bpetite\b", "petit", re.sub(r"\bmoyenne\b", "moyen", lignes[0].lower())) if lignes else ""
+    mots = set(re.findall(r"\w+", texte)) & set(DOCUMENTS)
     return mots.pop() if len(mots) == 1 else None
 
 
@@ -214,7 +243,7 @@ def verifier_projet(racine):
     etat = lire(projet / "ETAT.md") if (projet / "ETAT.md").is_file() else ""
     cadrage = lire(projet / "CADRAGE.md") if (projet / "CADRAGE.md").is_file() else ""
 
-    phase = valeur(champ(etat, "Phase"))
+    phase = terme(champ(etat, "Phase"), PHASES)
     if etat and phase not in PHASES:
         erreurs.append(f"projet/ETAT.md : phase « {phase} » inconnue ({', '.join(PHASES)})")
     lance = phase in ("réalisation", "livraison")
@@ -228,6 +257,14 @@ def verifier_projet(racine):
             erreurs.append(f"projet/{nom} : absent, obligatoire à ce stade")
         elif not lire(document).strip() or (modele.is_file() and lire(document).strip() == lire(modele).strip()):
             erreurs.append(f"projet/{nom} : jamais rempli (écris « Rien à ce jour » si c'est le cas)")
+    lots = lignes_de_tableau(lire(projet / "PLAN.md")) if (projet / "PLAN.md").is_file() else []
+    if lance:
+        for nom in ("PLAN.md", "PANNES.md"):
+            if nom in DOCUMENTS[taille or "petit"] and (projet / nom).is_file():
+                if not lignes_de_tableau(lire(projet / nom)):
+                    erreurs.append(f"projet/{nom} : aucune ligne remplie")
+    elif any(valeur(lot[-1]) in ("en cours", "à relire", "fait") for lot in lots):
+        erreurs.append(f"projet/ETAT.md : un lot est commencé, mais la phase est « {phase} »")
     if lance and cadrage:
         erreurs += verifier_cadrage(racine, cadrage, phase, taille)
     for nom in ("Mis à jour le", "Prochaine action"):

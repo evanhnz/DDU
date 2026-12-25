@@ -25,5 +25,8 @@ Ce qui ne doit jamais arriver. L'état sûr en cas de panne.
 ## Contraintes
 Stack, hébergement, budget, délai.
 
+## Fusion
+Confiée à l'agent après relecture : non, sauf « oui » du propriétaire, à citer ici.
+
 ## Taille du projet
 À choisir : petit, moyen ou critique (`methode/1-cadrage.md`).
