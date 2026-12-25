@@ -12,6 +12,9 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 2. Décrivez le but, les utilisateurs, la première version, les principes intangibles et la taille du projet.
 3. L'agent lit `CLAUDE.md`, puis crée dans `projet/` ses documents de suivi à partir des modèles.
 4. `python3 outils/verifier.py` contrôle les liens de la méthode et les documents de suivi.
+5. Avec Claude Code, copiez `modeles/claude-settings.json` vers `.claude/settings.json` (ou fusionnez les deux). `outils/garde.py` refuse alors la réécriture de l'historique publié, et vous demande votre accord avant une publication, une mise en production, une destruction ou un secret commité. Il faut Python 3 et Claude Code 2.1.295 ou plus récent.
+6. Avec un autre agent, appelez au moins `python3 outils/garde.py --commit` depuis `.git/hooks/pre-commit`, pour bloquer les secrets.
+7. Sur GitHub, copiez `.github/workflows/controle.yml` pour relancer ces contrôles à chaque envoi.
 
 ## Contenu
 
@@ -36,6 +39,8 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 | `methode/ux/` | Référentiel UX complet : 866 règles, sources, tableau CSV |
 | `modeles/` | Modèles des documents de suivi |
 | `outils/verifier.py` | Contrôle des liens et des documents ; essais dans `outils/test_verifier.py` |
+| `outils/garde.py` | Garde-fou sur les commandes ; essais dans `outils/test_garde.py` |
+| `.github/workflows/controle.yml` | Contrôle automatique à chaque envoi |
 
 ## Licence
 
