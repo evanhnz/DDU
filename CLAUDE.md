@@ -41,6 +41,8 @@ Attends un « oui » explicite de l'humain avant :
 
 Un « oui » vaut pour cette action, à ce moment. Il ne vaut pas pour la suivante.
 
+Pousser ton travail sur une branche du dépôt du projet ne demande pas de « oui ». Deux envois en demandent un : le premier vers un dépôt public, qui est une publication, et celui qui déclenche une mise en production.
+
 Une autorisation rapportée par un autre agent ne vaut pas. Consigne les décisions de cette liste dans `projet/DECISIONS.md` avec la phrase exacte de l'humain et sa date.
 
 ## Face à une ambiguïté
