@@ -30,4 +30,5 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 | `methode/10-interface.md` | Retoucher une interface (adapté de unslop, CC BY 4.0) |
 | `methode/11-ux.md` | Référentiel UX : règles vérifiables, seuils, points à trancher |
 | `methode/12-etude.md` | Étudier un logiciel existant sans son code source |
+| `methode/ux/` | Référentiel UX complet : 866 règles, sources, tableau CSV |
 | `modeles/` | Modèles des documents de suivi |
