@@ -27,6 +27,7 @@ COMPARAISONS = {"conforme", "écart voulu", "écart à corriger", "non comparé"
 TYPES = {"normal", "refusé", "malformé", "limite", "interrompu"}
 TYPES_EXIGES = ["normal", "refusé", "malformé", "limite"]
 ORIGINES = {"exécution", "documentation", "description de l'humain", "règle lue"}
+SANS_RESERVE = FINIS | {"conforme"}
 VIDES = {"", "?", "-", "–", "—", "…", "...", "inconnu", "non comparé", "non vérifié", "à faire"}
 ENTETE = ["Application et version", "Empreinte SHA-256 du fichier étudié", "Droit d'étudier", "Voie"]
 
@@ -47,9 +48,10 @@ def valeur(texte):
 
 def terme(texte, admis):
     """Le terme admis en tête de cellule, une précision pouvant suivre :
-    « règle lue (app.js:3) ». Sinon, le texte tel quel."""
+    « règle lue (app.js:3) ». Sinon, le texte tel quel. Un succès n'admet
+    aucune réserve : « conforme, sauf… » n'est pas « conforme »."""
     texte = valeur(texte)
-    for mot in admis:
+    for mot in set(admis) - SANS_RESERVE:
         if re.match(rf"{re.escape(mot)}\s*(?:[(:,;].*)?$", texte):
             return mot
     return texte
@@ -161,6 +163,8 @@ def verifier_etude(fichier, nom):
                 rouge(f"cas {numero} : « sans objet » sans raison")
             continue
         essayes |= numeros(vises)
+        if not numeros(vises):
+            rouge(f"cas {numero} : ne vise aucun comportement")
         for inconnu in sorted(numeros(vises) - connus):
             rouge(f"cas {numero} : le comportement {inconnu} n'existe pas")
         if not vide(origine) and origine not in ORIGINES:
