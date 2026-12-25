@@ -6,9 +6,11 @@
 
 | Projet | Organisation |
 |---|---|
-| Petit (quelques jours) | Un agent et un relecteur |
-| Moyen (application) | Le précédent, avec hypothèses, maquettes, exigences testables et leçons |
-| Critique (sécurité, matériel coûteux) | Pilote, titulaires, relecteurs, analyse des pannes, traçabilité |
+| Petit | Un agent et un relecteur |
+| Moyen | Un pilote, un titulaire et un relecteur |
+| Critique | Un pilote, des titulaires, et un relecteur distinct pour chaque livrable |
+
+Les tailles et les documents qu'elles exigent sont définis dans la fiche [1](1-cadrage.md). Un même agent peut tenir plusieurs rôles, sauf celui de relecteur de son propre travail.
 
 ## Rôles
 

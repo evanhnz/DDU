@@ -8,9 +8,10 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 
 ## Utilisation
 
-1. Copiez `CLAUDE.md`, `methode/` et `modeles/` dans le dépôt du projet. Si un `CLAUDE.md` existe déjà, fusionnez les deux.
+1. Copiez `CLAUDE.md`, `methode/`, `modeles/` et `outils/` dans le dépôt du projet. Si un `CLAUDE.md` existe déjà, fusionnez les deux.
 2. Décrivez le but, les utilisateurs, la première version, les principes intangibles et la taille du projet.
 3. L'agent lit `CLAUDE.md`, puis crée dans `projet/` ses documents de suivi à partir des modèles.
+4. `python3 outils/verifier.py` contrôle les liens et les documents obligatoires.
 
 ## Contenu
 
@@ -22,13 +23,15 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 | `methode/2-planification.md` | Découper en lots |
 | `methode/3-realisation.md` | Réaliser un lot |
 | `methode/4-verification.md` | Prouver et faire relire |
-| `methode/5-livraison.md` | Livrer et rendre compte |
+| `methode/5-livraison.md` | Livrer, rendre compte, maintenir |
 | `methode/6-reprise.md` | S'interrompre et reprendre |
 | `methode/7-agents.md` | Travailler à plusieurs agents |
-| `methode/8-cas.md` | Cas résolus pour vérifier sa compréhension |
+| `methode/8-cas.md`, `methode/8-reponses.md` | Épreuve pour vérifier sa compréhension, et son corrigé |
 | `methode/9-exploration.md` | Explorer un code vaste avec un graphe (Graphify) |
-| `methode/10-interface.md` | Retoucher une interface (adapté de unslop, CC BY 4.0) |
+| `methode/10-interface.md` | Créer ou reprendre une interface (adapté de unslop, CC BY 4.0) |
 | `methode/11-ux.md` | Référentiel UX : règles vérifiables, seuils, points à trancher |
-| `methode/12-etude.md` | Étudier un logiciel existant sans son code source |
+| `methode/12-repliquer.md` | Répliquer une fonction d'une autre application (avec REA) |
+| `methode/13-securite.md` | Sécurité, dépendances et licences |
 | `methode/ux/` | Référentiel UX complet : 866 règles, sources, tableau CSV |
 | `modeles/` | Modèles des documents de suivi |
+| `outils/verifier.py` | Contrôle des liens et des documents ; essais dans `outils/test_verifier.py` |

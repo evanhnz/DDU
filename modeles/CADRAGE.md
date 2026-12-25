@@ -9,6 +9,10 @@ Dans ses mots.
 ## Utilisateurs et parcours
 Un parcours raconté par rôle.
 
+## Applications de référence
+| Application | Fonction à reprendre | Droit d'usage | Étude |
+|---|---|---|---|
+
 ## Première version
 | N° | Exigence | Critère vérifiable |
 |---|---|---|
@@ -22,4 +26,4 @@ Ce qui ne doit jamais arriver. L'état sûr en cas de panne.
 Stack, hébergement, budget, délai.
 
 ## Taille du projet
-Petit, moyen ou critique.
+À choisir : petit, moyen ou critique (`methode/1-cadrage.md`).

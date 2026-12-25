@@ -8,6 +8,7 @@
 - [ ] La suite complète, le lint et la compilation passent après la dernière modification, hormis les anomalies connues.
 - [ ] Le critère d'acceptation est observé sur le projet qui s'exécute.
 - [ ] Les cas d'erreur et les cas limites sont couverts.
+- [ ] La liste « Avant fusion » de la fiche [13](13-securite.md) est passée.
 - [ ] Ce qui n'a pas pu être essayé est écrit « non vérifié », avec la raison.
 
 ## Deux cadences
@@ -16,6 +17,8 @@
 - **Suite complète** : avant chaque fusion.
 
 La liste du socle est écrite dans le code. La commande refuse de tourner si un de ses essais a disparu, et rend un code d'échec au premier rouge.
+
+`python3 outils/verifier.py` fait partie du socle : il contrôle les documents du projet.
 
 ## Trois résultats : vert, rouge, non mesurable
 

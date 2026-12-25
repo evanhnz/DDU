@@ -33,7 +33,7 @@ Tiens-les dans un seul registre du code. Produis depuis ce registre la feuille q
 
 ## Fichiers tiers
 
-Un fichier repris d'ailleurs a une version figée, une provenance vérifiée et une empreinte enregistrée. La construction échoue si l'empreinte change.
+Un fichier repris d'ailleurs a une version figée, une provenance vérifiée et une empreinte enregistrée. Sa licence permet cet usage (fiche [13](13-securite.md)). La construction échoue si l'empreinte change.
 
 ## Écritures sensibles
 

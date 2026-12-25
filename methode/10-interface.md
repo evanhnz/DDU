@@ -4,7 +4,17 @@
 
 Une charte ou un système de design imposé par le projet prime sur cette fiche.
 
-## Déroulé
+## Créer un écran
+
+1. Pars du parcours validé et de contenus réels, pas de faux texte.
+2. Liste les états : vide, chargement, erreur, rempli, très rempli.
+3. Écris la direction en cinq lignes (étape 4 ci-dessous).
+4. Fais valider une maquette de l'écran principal, états compris.
+5. Fixe une fois les espacements, couleurs, tailles de texte et composants ; les écrans s'en servent, sans valeur isolée.
+6. Réalise un écran entier, vérifie-le avec la fiche [11](11-ux.md), puis décline les autres.
+7. Relis l'ensemble avec les repères et les interdits ci-dessous.
+
+## Reprendre un écran
 
 1. **Regarde l'écran réel** (exécution ou capture), pas seulement le code.
 2. **Liste les défauts**, un par ligne avec son emplacement.
@@ -23,7 +33,7 @@ Une charte ou un système de design imposé par le projet prime sur cette fiche.
 | Icônes | Un seul jeu, une taille, un trait ; aucun emoji |
 | Texte | Dit ce que fait le produit, pour qui ; ni slogan creux, ni point d'exclamation, ni salutation en titre |
 | Typographie | Peu de tailles, deux graisses, chiffres alignés ; pas de capitales espacées |
-| Disposition | Ordre des sections conservé ; une action principale, une secondaire au plus |
+| Disposition | En reprise, ordre des sections conservé ; une action principale, une secondaire au plus |
 | Détails | Rayons imbriqués cohérents ; survol et focus clavier visibles |
 | Visuels | Montrent le produit ou quelque chose de vrai ; aucun remplissage décoratif |
 | Mouvement | Seulement s'il explique ; rien en boucle |
@@ -31,7 +41,7 @@ Une charte ou un système de design imposé par le projet prime sur cette fiche.
 ## Interdits
 
 - Inventer une fonction, un chiffre, un témoignage ou une donnée.
-- Changer le nom, les fonctions ou le contenu du produit.
+- En reprise, changer le nom, les fonctions ou le contenu du produit.
 - Remplacer une décoration par une autre à la mode.
 - Lancer une génération d'image payante sans accord.
 
