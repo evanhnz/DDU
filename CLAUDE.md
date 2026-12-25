@@ -14,7 +14,7 @@ Avant d'entrer dans une phase, lis sa fiche. Avant de lancer un autre agent, lis
 
 - Code vaste ou inconnu : `methode/9-exploration.md`.
 - Fonction à reprendre d'une autre application : `methode/12-repliquer.md`.
-- Écran à créer ou à reprendre : `methode/11-ux.md` (ce qu'il doit faire), puis `methode/10-interface.md` (comment le créer ou le reprendre).
+- Écran à créer ou à reprendre : `methode/11-ux.md` (ce qu'il doit faire), puis `methode/10-interface.md` (comment le créer ou le reprendre). À partir de deux écrans, `methode/14-systeme-visuel.md` (où l'apparence est fixée).
 - Accès, données, secrets, dépendance ou élément repris d'ailleurs : `methode/13-securite.md`.
 
 ## Règles permanentes

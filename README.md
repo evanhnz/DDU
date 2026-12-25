@@ -32,6 +32,7 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 | `methode/11-ux.md` | Référentiel UX : règles vérifiables, seuils, points à trancher |
 | `methode/12-repliquer.md` | Répliquer une fonction d'une autre application (avec REA) |
 | `methode/13-securite.md` | Sécurité, dépendances et licences |
+| `methode/14-systeme-visuel.md` | Fixer l'apparence dans `DESIGN.md` (format de Google Labs, exemples de awesome-design-md) |
 | `methode/ux/` | Référentiel UX complet : 866 règles, sources, tableau CSV |
 | `modeles/` | Modèles des documents de suivi |
 | `outils/verifier.py` | Contrôle des liens et des documents ; essais dans `outils/test_verifier.py` |
