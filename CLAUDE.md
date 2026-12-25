@@ -19,6 +19,11 @@ Avant d'entrer dans une phase, lis sa fiche. Avant de lancer un autre agent, lis
 - Code vaste ou inconnu : `methode/9-exploration.md`.
 - Écran à créer ou à reprendre : `methode/10-interface.md`.
 
+## Fiches à lire selon le travail
+
+- Code vaste ou inconnu : `methode/9-exploration.md`.
+- Écran à créer ou à reprendre : `methode/10-interface.md`.
+
 ## Règles permanentes
 
 1. **La mémoire est dans le dépôt**, jamais seulement dans la conversation. Un fait s'écrit à un seul endroit.
