@@ -1,0 +1,22 @@
+# 6. Interruption et reprise
+
+**Pourquoi :** La session suivante ne sait que ce que le dépôt contient.
+
+Une session peut s'arrêter à tout moment. Le dépôt doit suffire à la reprendre à froid.
+
+## Pendant le travail
+
+- Mets `projet/ETAT.md` à jour après chaque lot.
+- Écris toute question en attente dans `projet/QUESTIONS.md`.
+- Pousse chaque commit : un travail non poussé peut être perdu.
+
+## À la reprise
+
+1. Lis `ETAT.md`, `REGLES.md`, les dernières entrées de `DECISIONS.md`, puis `git status` et `git log`.
+2. Si le dépôt contredit un document, le dépôt fait foi pour l'état du code : corrige le document.
+3. Relance les tests avant d'ajouter du code.
+4. Donne un état des lieux court, puis reprends à la prochaine action.
+
+## Décisions
+
+`projet/REGLES.md` contient les règles en vigueur, courtes, une par sujet. `projet/DECISIONS.md` est le journal daté. Au moment de décider, liste les documents et le code touchés, puis mets-les à jour.
