@@ -35,3 +35,7 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 | `methode/ux/` | Référentiel UX complet : 866 règles, sources, tableau CSV |
 | `modeles/` | Modèles des documents de suivi |
 | `outils/verifier.py` | Contrôle des liens et des documents ; essais dans `outils/test_verifier.py` |
+
+## Licence
+
+DDU est sous [licence MIT](LICENSE), sauf `methode/10-interface.md`, adapté de [unslop](https://github.com/heydamir/unslop) et diffusé sous [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.fr). En copiant DDU dans un projet, gardez le texte de la licence, par exemple sous `methode/LICENSE`, et le crédit de cette fiche.
