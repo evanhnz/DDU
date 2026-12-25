@@ -169,6 +169,13 @@ class Verifier(unittest.TestCase):
             self.ecrire(f"projet/{nom}", "Rien à ce jour.\n")
             self.rouge(f"{nom} : aucune ligne remplie")
 
+    def test_systeme_visuel_a_moitie_rempli(self):
+        self.projet()
+        shutil.copy(self.racine / "modeles/DESIGN.md", self.racine)
+        self.rouge("« À remplir » restants")
+        self.ecrire("DESIGN.md", "# Système visuel")
+        self.vert()
+
     def test_lot_commence_pendant_le_cadrage(self):
         self.projet(phase="cadrage")
         self.remplacer("projet/PLAN.md", ("| à faire |", "| en cours |"))

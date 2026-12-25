@@ -275,6 +275,12 @@ def verifier_projet(racine):
         if etat and vide(champ(etat, nom)):
             erreurs.append(f"projet/ETAT.md : « {nom} » est vide")
 
+    design = racine / "DESIGN.md"
+    if lance and design.is_file():
+        restes = lire(design).count("À remplir")
+        if restes:
+            erreurs.append(f"DESIGN.md : {restes} « À remplir » restants")
+
     for etude in sorted((projet / "etudes").rglob("*.md")):
         if etude.name.lower() != "readme.md":
             erreurs += verifier_etude(etude, etude.relative_to(racine))

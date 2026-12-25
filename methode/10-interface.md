@@ -2,7 +2,7 @@
 
 **Pourquoi :** une interface faite au fil de l'eau accumule effets, emojis, espacements au hasard et textes creux. Nettoyer ne suffit pas : l'écran doit n'appartenir qu'à ce produit.
 
-Une charte ou un système de design imposé par le projet prime sur cette fiche.
+Une charte ou un système de design imposé par le projet, `DESIGN.md` compris, prime sur cette fiche.
 
 ## Créer un écran
 
@@ -10,7 +10,7 @@ Une charte ou un système de design imposé par le projet prime sur cette fiche.
 2. Liste les états : vide, chargement, erreur, rempli, très rempli.
 3. Écris la direction en cinq lignes (étape 4 ci-dessous).
 4. Fais valider une maquette de l'écran principal, états compris.
-5. Fixe une fois les espacements, couleurs, tailles de texte et composants ; les écrans s'en servent, sans valeur isolée.
+5. Fixe une fois les espacements, couleurs, tailles de texte et composants, dans `DESIGN.md` dès qu'il y a plus d'un écran (fiche [14](14-systeme-visuel.md)) ; les écrans s'en servent, sans valeur isolée.
 6. Réalise un écran entier, vérifie-le avec la fiche [11](11-ux.md), puis décline les autres.
 7. Relis l'ensemble avec les repères et les interdits ci-dessous.
 
