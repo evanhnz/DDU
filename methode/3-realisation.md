@@ -13,6 +13,16 @@ Pour chaque lot :
 
 Une idée hors périmètre se note dans « Plus tard », sans être réalisée.
 
+## Corriger un défaut
+
+1. Pars de ce que l'utilisateur voit et remonte jusqu'au code qui décide le fait faux.
+2. Corrige à cet endroit. Une réparation en aval ne rend pas une information jamais produite.
+3. Cherche la même décision ailleurs (copies, branches parallèles) ; reproduis chaque cas avant de le corriger avec.
+4. L'essai tire sa valeur attendue d'un fait indépendant, jamais de la fonction testée.
+5. Retire ce que le correctif remplace : copies, solutions de repli, essais redondants.
+
+Consigne la cause, les cas voisins contrôlés, la preuve et ce qui reste.
+
 ## Système réel inaccessible
 
 Développe contre un simulateur qui reproduit son interface. Marque dans le code ce qui est supposé. Tiens dans `projet/A-OBTENIR.md` (modèle `modeles/A-OBTENIR.md`) la seule liste de ce qu'il faut relever ou recevoir. Un essai sur simulateur ne prouve rien du système réel : écris-le.
