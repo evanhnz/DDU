@@ -9,7 +9,7 @@ Pour chaque lot :
 3. Code le plus petit changement qui fait passer l'essai, dans le style existant.
 4. Teste le comportement (action, puis résultat observé), pas le texte du code.
 5. Vérifie et fais relire (`methode/4-verification.md`).
-6. Fais un commit, passe le socle, pousse, mets à jour `projet/PLAN.md` et `projet/ETAT.md`.
+6. Mets à jour `projet/PLAN.md` et `projet/ETAT.md`, passe le socle, fais un commit qui contient le tout, pousse.
 
 Une idée hors périmètre se note dans « Plus tard », sans être réalisée.
 

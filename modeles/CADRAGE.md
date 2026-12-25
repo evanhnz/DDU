@@ -14,8 +14,8 @@ Un parcours raconté par rôle.
 |---|---|---|---|
 
 ## Première version
-| N° | Exigence | Critère vérifiable |
-|---|---|---|
+| N° | Exigence | Critère vérifiable | Lot | Preuve |
+|---|---|---|---|---|
 
 ## Plus tard
 

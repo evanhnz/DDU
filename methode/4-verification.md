@@ -5,7 +5,7 @@
 ## Preuve
 
 - [ ] L'essai écrit avant le code échouait, puis passe.
-- [ ] La suite complète, le lint et la compilation passent après la dernière modification, hormis les anomalies connues.
+- [ ] La suite complète, le lint et la compilation passent après la dernière modification, hormis les anomalies connues. Ce que le projet n'a pas s'écrit « sans objet ».
 - [ ] Le critère d'acceptation est observé sur le projet qui s'exécute.
 - [ ] Les cas d'erreur et les cas limites sont couverts.
 - [ ] La liste « Avant fusion » de la fiche [13](13-securite.md) est passée.
@@ -16,9 +16,11 @@
 - **Socle** : quelques essais courts et transversaux, avec ceux du périmètre touché, avant chaque envoi.
 - **Suite complète** : avant chaque fusion.
 
+Un essai écrit avant son code reste rouge le temps du lot. Il n'empêche pas d'envoyer la branche du lot s'il est nommé dans `projet/ETAT.md`. Il empêche la fusion.
+
 La liste du socle est écrite dans le code. La commande refuse de tourner si un de ses essais a disparu, et rend un code d'échec au premier rouge.
 
-`python3 outils/verifier.py` fait partie du socle : il contrôle les documents du projet.
+`python3 outils/verifier.py` fait partie du socle : il contrôle la forme et la cohérence des documents, pas leur vérité : le relecteur s'en charge.
 
 ## Trois résultats : vert, rouge, non mesurable
 
@@ -36,7 +38,11 @@ Un vert ne prouve rien tant que le contrôle n'a jamais échoué. Pour chaque no
 
 Un autre agent attaque le livrable sans voir le raisonnement de l'auteur. Il ne corrige pas : il signale, avec fichier, ligne et scénario qui produit le résultat faux. Il contrôle aussi le périmètre, les tests affaiblis et les règles permanentes. Aucune fusion avec un constat bloquant.
 
-Sans autre agent disponible, l'auteur le dit : « non relu ».
+Sans autre agent disponible, l'auteur écrit « non relu », ne fusionne pas et laisse l'humain trancher. En attendant, il continue sur la branche ou sur un lot indépendant.
+
+## Fusion
+
+L'agent fusionne lui-même seulement si l'humain le lui a confié au cadrage, et si la relecture n'a laissé aucun constat bloquant. Sinon, il prépare la fusion et la demande.
 
 ## Leçons
 

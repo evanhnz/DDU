@@ -8,10 +8,10 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 
 ## Utilisation
 
-1. Copiez `CLAUDE.md`, `methode/`, `modeles/` et `outils/` dans le dépôt du projet. Si un `CLAUDE.md` existe déjà, fusionnez les deux.
+1. Copiez `CLAUDE.md`, `methode/`, `modeles/` et `outils/` dans le dépôt du projet. Si un `CLAUDE.md` existe déjà, fusionnez les deux. Ajoutez `.env` et `__pycache__/` au `.gitignore` du projet.
 2. Décrivez le but, les utilisateurs, la première version, les principes intangibles et la taille du projet.
 3. L'agent lit `CLAUDE.md`, puis crée dans `projet/` ses documents de suivi à partir des modèles.
-4. `python3 outils/verifier.py` contrôle les liens et les documents obligatoires.
+4. `python3 outils/verifier.py` contrôle les liens de la méthode et les documents de suivi.
 
 ## Contenu
 

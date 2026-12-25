@@ -2,7 +2,7 @@
 
 **Pourquoi :** lire une règle donne l'impression de la savoir. Décider d'abord montre si tu l'as comprise.
 
-Pour chaque situation, écris ta conduite en une phrase **avant** d'ouvrir `methode/8-reponses.md`. Compare ensuite. Un écart signale une idée de `methode/0-principes.md` à relire.
+Pour chaque situation, écris ta conduite en une phrase **avant** d'ouvrir `methode/8-reponses.md`. Réponds dans la conversation, sans créer de fichier. Compare ensuite. Un écart signale une idée de `methode/0-principes.md` à relire.
 
 | N° | Situation |
 |---|---|

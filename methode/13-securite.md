@@ -22,9 +22,11 @@ Avant d'en ajouter une : est-elle utile, maintenue, au bon nom (les noms voisins
 
 | Licence | Conduite |
 |---|---|
-| MIT, BSD, Apache 2.0 | Reprise possible ; garde la notice et le texte de licence |
+| MIT, BSD | Reprise possible ; garde la notice et le texte de licence |
+| Apache 2.0 | De même, avec le fichier `NOTICE` s'il existe ; signale les fichiers modifiés |
 | CC BY | Reprise possible ; crédite l'auteur et signale les changements |
-| GPL, AGPL, LGPL | Peut obliger à publier notre code : demande avant |
+| MPL, EPL, LGPL | Partage obligatoire de certaines parties : demande avant |
+| GPL, AGPL, CC BY-SA | Peut obliger à diffuser notre travail sous la même licence : demande avant |
 | Usage non commercial, licence maison | Demande avant |
 | Aucune licence | Tous droits réservés : ne copie pas |
 
@@ -37,4 +39,4 @@ Ce tableau oriente, il ne remplace pas la lecture de la licence.
 - [ ] Audit des dépendances lancé ; chaque alerte est corrigée ou consignée avec sa raison.
 - [ ] Licence et provenance notées pour tout élément repris.
 
-Ce qui ne s'applique pas est écrit « sans objet », avec la raison.
+Le résultat s'écrit dans `projet/ETAT.md`. Ce qui ne s'applique pas y est noté « sans objet », avec la raison.
