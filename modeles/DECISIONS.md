@@ -2,6 +2,7 @@
 
 ## AAAA-MM-JJ : titre
 - Décidé par :
+- Phrase exacte du propriétaire (si autorisation obligatoire) :
 - Choix :
 - Options écartées :
 - Raison :
