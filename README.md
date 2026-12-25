@@ -28,6 +28,5 @@ Jeu de consignes destiné à une IA chargée de développer un projet. En le lis
 | `methode/8-cas.md` | Cas résolus pour vérifier sa compréhension |
 | `methode/9-exploration.md` | Explorer un code vaste avec un graphe (Graphify) |
 | `methode/10-interface.md` | Retoucher une interface (adapté de unslop, CC BY 4.0) |
-| `methode/9-exploration.md` | Explorer un code vaste avec un graphe (Graphify) |
-| `methode/10-interface.md` | Retoucher une interface (adapté de unslop, CC BY 4.0) |
+| `methode/11-ux.md` | Référentiel UX : règles vérifiables, seuils, points à trancher |
 | `modeles/` | Modèles des documents de suivi |

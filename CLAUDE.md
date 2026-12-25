@@ -17,12 +17,7 @@ Avant d'entrer dans une phase, lis sa fiche. Avant de lancer un autre agent, lis
 ## Fiches à lire selon le travail
 
 - Code vaste ou inconnu : `methode/9-exploration.md`.
-- Écran à créer ou à reprendre : `methode/10-interface.md`.
-
-## Fiches à lire selon le travail
-
-- Code vaste ou inconnu : `methode/9-exploration.md`.
-- Écran à créer ou à reprendre : `methode/10-interface.md`.
+- Écran à créer ou à reprendre : `methode/11-ux.md` (ce qu'il doit faire), puis `methode/10-interface.md` (comment le retoucher).
 
 ## Règles permanentes
 
