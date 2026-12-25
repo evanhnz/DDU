@@ -8,7 +8,7 @@
 - Le droit d'accès se vérifie côté serveur à chaque action, sur l'objet demandé. Masquer un bouton n'est pas un contrôle.
 - Refus par défaut ; droits les plus faibles possibles pour les comptes, les clés et les agents.
 - Mots de passe, chiffrement, sessions : une bibliothèque reconnue, jamais une invention.
-- Aucun secret dans le code, les journaux, les messages d'erreur ou l'historique. Un secret publié se remplace ; l'effacer ne suffit pas.
+- Aucun secret dans le code, les journaux, les messages d'erreur ou l'historique. Un secret publié se remplace ; l'effacer ne suffit pas. `outils/garde.py` repère les formes courantes avant le commit, pas toutes.
 
 ## Données personnelles
 

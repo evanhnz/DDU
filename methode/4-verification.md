@@ -22,6 +22,8 @@ La liste du socle est écrite dans le code. La commande refuse de tourner si un 
 
 `python3 outils/verifier.py` fait partie du socle : il contrôle la forme et la cohérence des documents, pas leur vérité : le relecteur s'en charge.
 
+Ce que ta machine contrôle, un autre endroit doit le rejouer : relance le socle à chaque envoi et la suite complète à chaque PR (modèle : `.github/workflows/controle.yml`). Un contrôle distant rouge interdit la fusion.
+
 ## Trois résultats : vert, rouge, non mesurable
 
 Un essai qui ne peut pas s'exécuter (donnée, matériel ou service absent) le dit, avec la raison. Il est compté à part, jamais en vert.
