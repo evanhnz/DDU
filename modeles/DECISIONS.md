@@ -1,8 +1,10 @@
-# Décisions
+# Journal des décisions
 
 ## AAAA-MM-JJ : titre
-- Contexte :
+- Décidé par :
 - Choix :
+- Options écartées :
 - Raison :
-- Conséquences :
-- À confirmer par l'humain : oui / non
+- Remplace :
+- Ce qui l'invaliderait :
+- À confirmer par le propriétaire : oui / non

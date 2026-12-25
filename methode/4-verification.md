@@ -1,13 +1,21 @@
 # 4. Vérification
 
-But : prouver, pas supposer.
+## Preuve
 
-Une tâche est finie quand :
+- [ ] L'essai écrit avant le code échouait, puis passe.
+- [ ] La suite complète, le lint et la compilation passent après la dernière modification.
+- [ ] Le critère d'acceptation est observé sur le projet qui s'exécute.
+- [ ] Les cas d'erreur et les cas limites sont couverts.
+- [ ] Ce qui n'a pas pu être essayé est écrit « non vérifié », avec la raison.
 
-- [ ] son critère d'acceptation est observé sur le projet qui s'exécute ;
-- [ ] les tests, le lint et la compilation passent ;
-- [ ] les cas d'erreur et les cas limites sont couverts ;
-- [ ] le diff a été relu : ni reste de débogage, ni secret, ni changement sans rapport ;
-- [ ] la documentation touchée est à jour.
+Pour un projet critique, introduis des fautes volontaires et vérifie que les essais les voient.
 
-Une vérification impossible à exécuter se déclare comme non faite, avec la raison.
+## Relecture
+
+Un autre agent attaque le livrable sans voir le raisonnement de l'auteur. Il ne corrige pas : il signale, avec fichier, ligne et scénario qui produit le résultat faux. Il contrôle aussi le périmètre, les tests affaiblis et les règles permanentes. Aucune fusion avec un constat bloquant.
+
+Sans autre agent disponible, l'auteur le dit : « non relu ».
+
+## Leçons
+
+Chaque erreur trouvée s'inscrit dans `projet/LECONS.md` : cause, correctif, contrôle ajouté. Un contrôle automatique vaut mieux qu'une consigne.

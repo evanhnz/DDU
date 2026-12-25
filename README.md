@@ -1,11 +1,13 @@
 # DDU
 
-Méthode de travail pour un agent IA chargé de développer un projet.
+Méthode de travail pour des agents IA chargés de développer un projet.
+
+> Un humain fixe le but et les limites. Des agents conçoivent, réalisent, écrivent tout dans le dépôt et prouvent ce qu'ils annoncent.
 
 ## Utilisation
 
 1. Copiez `CLAUDE.md`, `methode/` et `modeles/` dans le dépôt du projet. Si un `CLAUDE.md` existe déjà, fusionnez les deux.
-2. Décrivez à l'agent le projet à réaliser.
+2. Décrivez le but, les utilisateurs, la première version, les principes intangibles et la taille du projet.
 3. L'agent lit `CLAUDE.md`, puis crée dans `projet/` ses documents de suivi à partir des modèles.
 
 ## Contenu
@@ -13,10 +15,11 @@ Méthode de travail pour un agent IA chargé de développer un projet.
 | Chemin | Rôle |
 |---|---|
 | `CLAUDE.md` | Point d'entrée et règles permanentes |
-| `methode/1-cadrage.md` | Comprendre le besoin |
-| `methode/2-planification.md` | Découper le travail |
-| `methode/3-realisation.md` | Développer par incréments |
-| `methode/4-verification.md` | Prouver que cela fonctionne |
+| `methode/1-cadrage.md` | Fixer ce qu'il faut construire |
+| `methode/2-planification.md` | Découper en lots |
+| `methode/3-realisation.md` | Réaliser un lot |
+| `methode/4-verification.md` | Prouver et faire relire |
 | `methode/5-livraison.md` | Livrer et rendre compte |
 | `methode/6-reprise.md` | S'interrompre et reprendre |
+| `methode/7-agents.md` | Travailler à plusieurs agents |
 | `modeles/` | Modèles des documents de suivi |

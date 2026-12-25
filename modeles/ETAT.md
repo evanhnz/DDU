@@ -7,4 +7,4 @@
 - Prochaine action :
 - Bloqué par :
 - Non vérifié :
-- Commandes utiles (lancer, tester) :
+- Commandes (lancer, tester) :

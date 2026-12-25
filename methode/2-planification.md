@@ -1,11 +1,12 @@
 # 2. Planification
 
-But : découper le travail en tâches petites et vérifiables.
+But : découper le travail en lots vérifiables.
 
 1. Choisis l'architecture la plus simple qui satisfait le cadrage. Réutilise l'existant.
-2. Note les choix structurants dans `projet/DECISIONS.md`.
-3. Remplis `projet/PLAN.md` à partir de `modeles/PLAN.md`.
-4. Commence par une tranche verticale qui fonctionne de bout en bout.
-5. Traite tôt les risques et les inconnues.
+2. Remplis `projet/PLAN.md` (modèle `modeles/PLAN.md`).
+3. Un lot a un objectif, une branche, une preuve attendue et la liste des fichiers qu'il peut toucher.
+4. Commence par une tranche qui fonctionne de bout en bout. Traite tôt les risques.
+5. Si le projet peut tomber en panne de façon dangereuse : pour chaque pièce, écris ce qui se passe si elle lâche, comment on le voit et quel essai le provoque.
+6. Écris les critères de passage avant chaque étape coûteuse ou irréversible (achat, fabrication, production).
 
-**Sortie :** chaque tâche a un résultat attendu et un moyen de le vérifier.
+**Sortie :** chaque lot a un résultat attendu et un moyen de le vérifier.

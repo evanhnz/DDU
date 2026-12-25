@@ -1,19 +1,25 @@
 # Cadrage
 
-## Objectif
-Quel problème, pour qui.
+## But
+Quel problème, pour qui, en trois phrases au plus.
 
-## Périmètre
-- Inclus :
-- Exclu :
+## Exigences du propriétaire
+Dans ses mots.
 
-## Besoins et critères d'acceptation
-| Besoin | Critère vérifiable |
-|---|---|
+## Utilisateurs et parcours
+Un parcours raconté par rôle.
+
+## Première version
+| N° | Exigence | Critère vérifiable |
+|---|---|---|
+
+## Plus tard
+
+## Principes intangibles
+Ce qui ne doit jamais arriver. L'état sûr en cas de panne.
 
 ## Contraintes
-Stack, hébergement, sécurité, délais, budget.
+Stack, hébergement, budget, délai.
 
-## Hypothèses
-
-## Questions ouvertes
+## Taille du projet
+Petit, moyen ou critique.
