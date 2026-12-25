@@ -1,5 +1,7 @@
 # 2. Planification
 
+**Pourquoi :** Un petit lot se prouve, se relit et s'annule. Un gros ne fait aucun des trois.
+
 But : découper le travail en lots vérifiables.
 
 1. Choisis l'architecture la plus simple qui satisfait le cadrage. Réutilise l'existant.

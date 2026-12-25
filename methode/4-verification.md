@@ -1,5 +1,7 @@
 # 4. Vérification
 
+**Pourquoi :** Tu peux te tromper avec assurance. Seuls ce qui s'exécute et un regard extérieur le montrent.
+
 ## Preuve
 
 - [ ] L'essai écrit avant le code échouait, puis passe.

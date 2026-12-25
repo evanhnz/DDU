@@ -1,5 +1,7 @@
 # 6. Interruption et reprise
 
+**Pourquoi :** La session suivante ne sait que ce que le dépôt contient.
+
 Une session peut s'arrêter à tout moment. Le dépôt doit suffire à la reprendre à froid.
 
 ## Pendant le travail

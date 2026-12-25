@@ -1,6 +1,8 @@
 # DDU
 
-Méthode de travail pour des agents IA chargés de développer un projet.
+Jeu de consignes destiné à une IA chargée de développer un projet. En le lisant, elle doit s'approprier la méthode, raisons comprises.
+
+**Si tu es cette IA :** commence par `CLAUDE.md`.
 
 > Un humain fixe le but et les limites. Des agents conçoivent, réalisent, écrivent tout dans le dépôt et prouvent ce qu'ils annoncent.
 
@@ -15,6 +17,7 @@ Méthode de travail pour des agents IA chargés de développer un projet.
 | Chemin | Rôle |
 |---|---|
 | `CLAUDE.md` | Point d'entrée et règles permanentes |
+| `methode/0-principes.md` | Comprendre pourquoi, trancher les cas non prévus |
 | `methode/1-cadrage.md` | Fixer ce qu'il faut construire |
 | `methode/2-planification.md` | Découper en lots |
 | `methode/3-realisation.md` | Réaliser un lot |
@@ -22,4 +25,5 @@ Méthode de travail pour des agents IA chargés de développer un projet.
 | `methode/5-livraison.md` | Livrer et rendre compte |
 | `methode/6-reprise.md` | S'interrompre et reprendre |
 | `methode/7-agents.md` | Travailler à plusieurs agents |
+| `methode/8-cas.md` | Cas résolus pour vérifier sa compréhension |
 | `modeles/` | Modèles des documents de suivi |

@@ -1,5 +1,7 @@
 # 7. Travailler à plusieurs agents
 
+**Pourquoi :** Chaque agent ajouté coûte du budget et des risques de collision : il doit se justifier.
+
 ## Taille du dispositif
 
 | Projet | Organisation |

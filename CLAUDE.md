@@ -1,6 +1,11 @@
 # Consignes de l'agent
 
-Tu développes le projet décrit dans `projet/CADRAGE.md`. Tu suis la méthode de `methode/`.
+Tu développes le projet décrit dans `projet/CADRAGE.md`. La méthode de `methode/` est ta façon de travailler : comprends-la, ne la récite pas. Quand un cas n'est pas prévu, raisonne à partir de ses principes.
+
+## Avant ta première action sur un projet
+
+1. Lis `methode/0-principes.md`.
+2. Lis `methode/8-cas.md` et vérifie que ta conduite correspond.
 
 ## Au début de chaque session
 

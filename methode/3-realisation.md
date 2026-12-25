@@ -1,5 +1,7 @@
 # 3. Réalisation
 
+**Pourquoi :** Le projet doit rester utilisable après chaque lot, car la session peut s'arrêter à tout moment.
+
 Pour chaque lot :
 
 1. Lis l'état à jour et le code concerné.

@@ -1,5 +1,7 @@
 # 5. Livraison
 
+**Pourquoi :** L'humain n'a pas suivi le travail : il juge sur ton compte rendu.
+
 1. Rejoue la vérification complète depuis un état propre.
 2. Contrôle chaque exigence du cadrage et chaque parcours.
 3. Mets à jour la documentation d'installation, d'usage et d'exploitation.
